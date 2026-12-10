@@ -1,101 +1,94 @@
-# CloudFormation S3 Template Repository
+# CloudFormation Nested Stack Template : SNS Topic
 
-<!-- Row 1: Status - Most Important -->
-[![Release](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Release](https://img.shields.io/github/v/release/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic?label=Release)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/releases)&nbsp;[![Release Workflow](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/actions/workflows/ci.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/actions/workflows/ci.yaml)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/commits)
 
 <!-- Row 2: Code Quality -->
-[![Top Language](https://img.shields.io/github/languages/top/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/commits)
+[![Top Language](https://img.shields.io/badge/Languages-YAML-blue)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)&nbsp;[![Commits](https://img.shields.io/github/commit-activity/t/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/commits)
 
 <!-- Row 3: Tech Stack -->
-[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazon&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
+[![CloudFormation](https://img.shields.io/badge/CloudFormation-IaC-orange?logo=amazonaws&logoColor=white)](https://aws.amazon.com/cloudformation/)&nbsp;[![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.ai/)
 
 <!-- Row 4: Repository Info -->
-[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cloudformation-template)](https://github.com/subhamay-bhattacharyya-cfn/cloudformation-template/releases)
+[![Files](https://img.shields.io/github/directory-file-count/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)&nbsp;[![Repo Size](https://img.shields.io/github/repo-size/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)&nbsp;[![Release Date](https://img.shields.io/github/release-date/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic)](https://github.com/subhamay-bhattacharyya-cfn/cfn-nested-aws-sns-topic/releases)
 
 <!-- Row 5: Custom Metrics -->
-[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/f55f73ac88992d4bd5c9835ee5fd70b6/raw/aws-vpc-cloudformation-fundamentals.json)](https://gist.github.com/subhamay-bhattacharyya/f55f73ac88992d4bd5c9835ee5fd70b6)
+[![Custom Endpoint](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/bsubhamay/15cfe9b1efbc73710f3f39ffc2d1caab/raw/cfn-nested-aws-sns.json)](https://gist.github.com/subhamay-bhattacharyya/15cfe9b1efbc73710f3f39ffc2d1caab)
 
-This repository contains nested CloudFormation templates for deploying S3 buckets with security best practices and optional policy enforcement.
+This repository contains a nested CloudFormation template for creating **Amazon SNS topics** with standard or FIFO type, consistent naming, optional KMS encryption, and optional cross-account access.
 
 ## Overview
 
-This is a **nested stack template** designed to be invoked from a parent/root CloudFormation stack. Templates are stored in this repository and should be uploaded to an S3 bucket for reference by parent stacks.
+This is a **nested stack template** designed to be invoked from a parent/root CloudFormation stack. The template is stored in this repository and should be uploaded to an S3 bucket for reference by parent stacks.
 
 ## Template Files
 
-### CloudFormation Templates
+### CloudFormation Template
 
-- **`templates/s3-bucket.yaml`** — Nested template for S3 bucket creation (versioning, public access blocking)
-- **`templates/s3-bucket-policy.yaml`** — Optional nested template for S3 bucket policy (encryption enforcement, secure transport)
+- **`cloudformation/template.yaml`** — Nested template for SNS topic creation with support for:
+  - Standard or FIFO topics
+  - Predictable topic naming with optional CI suffix
+  - KMS encryption with a customer-managed key
+  - Cross-account publish/subscribe through a topic policy
 
-### Parameter Files
+### Configuration Files
 
-- **`parameters/parameters.json`** — Parameter values for development environment
+- **`cloudformation/parameters.json`** — Parameter values used by CI (`Environment`, `CiSuffix`)
+- **`cloudformation/stack-config.json`** — Stack name, template file, and parameter file used by CI
 
 ## Template Features
 
-### S3 Bucket Template (s3-bucket.yaml)
-
-- ✅ Versioning enabled by default
-- ✅ Public Access Blocking
-- ✅ Smart bucket naming (project prefix, account ID, environment, region)
-- ✅ Optional CI suffix support
-
-### S3 Bucket Policy Template (s3-bucket-policy.yaml)
-
-- ✅ Encryption enforcement on uploads
-- ✅ Secure transport enforcement (HTTPS only)
-- ✅ Optional/conditional policy rules
+- ✅ **Standard or FIFO Topics** — Selected with `TopicType`
+- ✅ **FIFO Content-Based Deduplication** — Optional, FIFO topics only
+- ✅ **Smart Topic Naming** — Project prefix, base name, environment, region, with optional CI suffix
+- ✅ **KMS Encryption** — Pass a key alias, ARN, or key ID; empty leaves the topic unencrypted
+- ✅ **Cross-Account Access** — Topic policy granting `sns:Publish` and/or `sns:Subscribe` to listed account IDs
+- ✅ **Export Values** — Topic ARN and name exported for cross-stack references
 
 ## Parameters
 
-### S3 Bucket Parameters
+### Topic Naming & Environment
 
 | Parameter | Type | Default | Description |
 | ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name to use as bucket prefix (required) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name for S3 bucket |
-| `environment` | String | `devl` | Deployment environment (devl, stag, prod) |
-| `CiSuffix` | String | `""` | Optional CI suffix to append to bucket name |
+| `ProjectName` | String | `proj-ztc` | Project name prefix (lowercase letters, numbers, hyphens; max 20 characters) |
+| `SnsTopicBaseName` | String | `sns-topic` | Base name for the topic (letters, numbers, hyphens, underscores; max 60 characters) |
+| `Environment` | String | `devl` | Deployment environment (lowercase letters, numbers, hyphens) |
+| `CiSuffix` | String | `""` | Optional suffix appended to the topic name (e.g., pipeline ID; max 30 characters) |
 
-### S3 Bucket Policy Parameters
-
-**Generic (Standalone) Mode:**
-
-| Parameter | Type | Description |
-| ----------- | ------ | ------------- |
-| `BucketName` | String | Direct bucket name (use for any bucket) |
-
-**Integrated Mode (with bucket template):**
+### Topic Type
 
 | Parameter | Type | Default | Description |
 | ----------- | ------ | --------- | ------------- |
-| `ProjectName` | String | — | Project name (must match bucket template) |
-| `BucketBaseName` | String | `cfn-bucket` | Base name (must match bucket template) |
-| `environment` | String | `devl` | Environment (must match bucket template) |
-| `CiSuffix` | String | `""` | CI suffix (must match bucket template) |
+| `TopicType` | String | `Standard` | `Standard` or `FIFO`. FIFO topic names get the `.fifo` suffix |
+| `ContentBasedDeduplication` | String | `false` | Enable content-based deduplication (`true` or `false`). Only applies to FIFO topics |
 
-**Usage:** If `BucketName` is provided (non-empty), it takes precedence. Otherwise, the bucket name is constructed from ProjectName/BucketBaseName/environment/CiSuffix.
+### Encryption
+
+| Parameter | Type | Default | Description |
+| ----------- | ------ | --------- | ------------- |
+| `KmsKeyId` | String | `""` | KMS key to encrypt the topic. Accepts an alias (`alias/my-key`), a key ARN, a key ID, or a multi-Region key ID (`mrk-...`). Empty means no server-side encryption |
+
+### Cross-Account Access
+
+| Parameter | Type | Default | Description |
+| ----------- | ------ | --------- | ------------- |
+| `CrossAccountIds` | String | `""` | Comma-separated 12-digit AWS account IDs to grant access (e.g., `111122223333,444455556666`). Empty creates no topic policy |
+| `CrossAccountActions` | String | `sns:Publish` | Actions granted to `CrossAccountIds`: `sns:Publish`, `sns:Subscribe`, or `sns:Publish,sns:Subscribe` |
 
 ## Outputs
 
-### S3 Bucket Template Outputs
-
-- `S3BucketName` — S3 bucket name
-- `S3BucketArn` — S3 bucket ARN
-
-### S3 Bucket Policy Template Outputs
-
-- `BucketName` — Bucket name with policy applied
-- `PolicyStatus` — Policy application status (Applied)
+| Output | Type | Description |
+| ----------- | ------ | ------------- |
+| `TopicArn` | String | ARN of the SNS topic (exported as `<StackName>-TopicArn`) |
+| `TopicName` | String | Name of the SNS topic (exported as `<StackName>-TopicName`) |
+| `CrossAccountPolicyApplied` | String | `true` if a cross-account topic policy was created, otherwise `false` |
 
 ## Usage
 
-### 1. Upload Templates to S3
+### 1. Upload Template to S3
 
 ```bash
-aws s3 cp templates/s3-bucket.yaml s3://your-cfn-bucket/templates/s3-bucket.yaml
-aws s3 cp templates/s3-bucket-policy.yaml s3://your-cfn-bucket/templates/s3-bucket-policy.yaml
+aws s3 cp cloudformation/template.yaml s3://your-cfn-bucket/templates/sns-topic.yaml
 ```
 
 ### 2. Reference from Parent Stack
@@ -103,144 +96,160 @@ aws s3 cp templates/s3-bucket-policy.yaml s3://your-cfn-bucket/templates/s3-buck
 In your parent/root CloudFormation template:
 
 ```yaml
-S3BucketNestedStack:
+SnsTopicNestedStack:
   Type: AWS::CloudFormation::Stack
   Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket.yaml
+    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/sns-topic.yaml
     Parameters:
       ProjectName: !Ref ProjectName
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
-    Tags:
-      - Key: Environment
-        Value: !Ref Environment
-
-S3PolicyNestedStack:
-  Type: AWS::CloudFormation::Stack
-  DependsOn: S3BucketNestedStack
-  Properties:
-    TemplateURL: https://s3.amazonaws.com/your-cfn-bucket/templates/s3-bucket-policy.yaml
-    Parameters:
-      BucketName: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-      ProjectName: ""
-      BucketBaseName: cfn-bucket
-      environment: !Ref Environment
-      CiSuffix: !Ref CiSuffix
+      SnsTopicBaseName: alerts
+      Environment: !Ref Environment
+      TopicType: FIFO
+      ContentBasedDeduplication: "true"
+      KmsKeyId: alias/my-sns-key
+      CrossAccountIds: 111122223333
+      CrossAccountActions: sns:Publish
     Tags:
       - Key: Environment
         Value: !Ref Environment
 
 Outputs:
-  BucketName:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketName
-  BucketArn:
-    Value: !GetAtt S3BucketNestedStack.Outputs.S3BucketArn
+  TopicArn:
+    Value: !GetAtt SnsTopicNestedStack.Outputs.TopicArn
+  TopicName:
+    Value: !GetAtt SnsTopicNestedStack.Outputs.TopicName
 ```
 
 ### 3. Deploy Using AWS CLI
 
-#### Option A: Deploy Bucket Only
+`aws cloudformation deploy` takes parameter overrides as `KEY=VALUE` pairs.
+
+#### Example 1: Basic Standard Topic
 
 ```bash
-# Development (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
-
-# Staging (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-stag \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/staging.json
-
-# Production (without CI prefix)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-prod \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/prod.json
+aws cloudformation deploy \
+  --template-file cloudformation/template.yaml \
+  --stack-name myapp-sns-dev \
+  --parameter-overrides \
+    ProjectName=myapp \
+    SnsTopicBaseName=alerts \
+    Environment=devl \
+  --region us-east-1
 ```
 
-#### Option B: Deploy Bucket + Policy (Recommended)
+#### Example 2: FIFO Topic with Content-Based Deduplication
 
 ```bash
-# Deploy bucket first
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters file://parameters/dev.json
+aws cloudformation deploy \
+  --template-file cloudformation/template.yaml \
+  --stack-name myapp-orders-prod \
+  --parameter-overrides \
+    ProjectName=myapp \
+    SnsTopicBaseName=orders \
+    Environment=prod \
+    TopicType=FIFO \
+    ContentBasedDeduplication=true \
+  --region us-east-1
+```
 
-# Wait for bucket to be created
-aws cloudformation wait stack-create-complete --stack-name cfn-s3-bucket-dev
+#### Example 3: Customer-Managed KMS Encryption
 
-# Get the bucket name from stack outputs
-BUCKET_NAME=$(aws cloudformation describe-stacks \
-  --stack-name cfn-s3-bucket-dev \
-  --query 'Stacks[0].Outputs[?OutputKey==`S3BucketName`].OutputValue' \
+```bash
+aws cloudformation deploy \
+  --template-file cloudformation/template.yaml \
+  --stack-name myapp-sns-secure \
+  --parameter-overrides \
+    ProjectName=myapp \
+    SnsTopicBaseName=sensitive-events \
+    Environment=prod \
+    KmsKeyId=arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012 \
+  --region us-east-1
+```
+
+#### Example 4: Cross-Account Publish Access
+
+```bash
+aws cloudformation deploy \
+  --template-file cloudformation/template.yaml \
+  --stack-name myapp-sns-shared \
+  --parameter-overrides \
+    ProjectName=myapp \
+    SnsTopicBaseName=shared-events \
+    Environment=prod \
+    CrossAccountIds=111122223333,444455556666 \
+    CrossAccountActions=sns:Publish \
+  --region us-east-1
+```
+
+To update cross-account access later, change `CrossAccountIds` or `CrossAccountActions` and redeploy the same stack. The topic policy is updated in place.
+
+#### Example 5: CI Suffix for Ephemeral Deployments
+
+```bash
+aws cloudformation deploy \
+  --template-file cloudformation/template.yaml \
+  --stack-name myapp-sns-ci \
+  --parameter-overrides \
+    ProjectName=myapp \
+    SnsTopicBaseName=test-topic \
+    Environment=devl \
+    CiSuffix=$CI_PIPELINE_ID \
+  --region us-east-1
+```
+
+#### Monitoring Stack Creation
+
+```bash
+# Get stack outputs
+aws cloudformation describe-stacks \
+  --stack-name myapp-sns-dev \
+  --query 'Stacks[0].Outputs' \
+  --output table
+
+# Get topic details
+TOPIC_ARN=$(aws cloudformation describe-stacks \
+  --stack-name myapp-sns-dev \
+  --query 'Stacks[0].Outputs[?OutputKey==`TopicArn`].OutputValue' \
   --output text)
 
-#### Using Integrated Mode (with bucket template parameters)
-
-```bash
-aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters file://parameters/policy-dev.json
+aws sns get-topic-attributes --topic-arn $TOPIC_ARN
 ```
 
-#### Using Generic Mode (standalone with direct bucket name)
-
-```bash
-aws cloudformation create-stack \
-  --stack-name cfn-s3-policy-dev \
-  --template-body file://templates/s3-bucket-policy.yaml \
-  --parameters \
-    ParameterKey=BucketName,ParameterValue=my-existing-bucket \
-    ParameterKey=ProjectName,ParameterValue=""
-```
-
-#### Option C: Deploy with CI Suffix
-
-```bash
-# Development with CI suffix (e.g., for GitLab CI)
-aws cloudformation create-stack \
-  --stack-name cfn-s3-bucket-dev-ci \
-  --template-body file://templates/s3-bucket.yaml \
-  --parameters \
-    ParameterKey=ProjectName,ParameterValue=myproject \
-    ParameterKey=BucketBaseName,ParameterValue=cfn-bucket \
-    ParameterKey=environment,ParameterValue=devl \
-    ParameterKey=CiSuffix,ParameterValue=$CI_PIPELINE_ID
-```
-
-## Bucket Naming Convention
-
-The templates generate bucket names using the following pattern:
+## Topic Naming Convention
 
 **Without CI Suffix:**
 
 ```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}
+{ProjectName}-{SnsTopicBaseName}-{Environment}-{Region}
 ```
 
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1`
+Example: `myapp-alerts-devl-us-east-1`
 
 **With CI Suffix:**
 
 ```bash
-{ProjectName}-{BucketBaseName}-{AccountId}-{Environment}-{Region}-{CiSuffix}
+{ProjectName}-{SnsTopicBaseName}-{Environment}-{Region}-{CiSuffix}
 ```
 
-Example: `myproject-cfn-bucket-123456789012-devl-us-east-1-pipeline-12345`
+Example: `myapp-alerts-devl-us-east-1-pipeline-12345`
+
+**FIFO topics** add `.fifo` to the end, as AWS requires for FIFO topic names:
+
+Example: `myapp-orders-prod-us-east-1.fifo`
+
+## Notes on Encryption and Cross-Account Access
+
+- A KMS-encrypted topic needs the publisher to have `kms:GenerateDataKey` on the key, and the subscriber to have `kms:Decrypt`. Cross-account principals need access in the **KMS key policy** as well as the topic policy.
+- The cross-account topic policy is created only when `CrossAccountIds` is set. Leaving it empty keeps the default topic policy, which allows only the owning account.
 
 ## Best Practices Implemented
 
-- ✅ Versioning enabled by default
-- ✅ Public access blocked by default
-- ✅ Smart bucket naming with project prefix, account ID, environment, and region
-- ✅ Optional CI suffix support for unique deployments
-- ✅ Optional policy enforcement (encryption and secure transport)
+- ✅ Predictable topic naming with project prefix, environment, and region
+- ✅ Optional CI suffix support for ephemeral test deployments
+- ✅ Optional KMS encryption with customer-managed keys
+- ✅ FIFO topics with optional content-based deduplication
+- ✅ Explicit, parameter-driven cross-account access
+- ✅ Automatic tagging for resource management
 - ✅ Export values for cross-stack references
 
 ## License
